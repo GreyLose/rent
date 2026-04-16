@@ -1,0 +1,208 @@
+<div *ngIf="isLoading" class="loading">Загрузка...</div>
+
+<div *ngIf="!isLoading && room as roomData" class="room-container">
+  <!-- Фото -->
+  <div class="photo-slider" *ngIf="room?.photos && room.photos.length > 0">
+
+  <!-- Трек с фото -->
+  <div class="slider-track" #sliderTrack>
+    <div *ngFor="let photo of room.photos" class="slide">
+      <img [src]="photo" [alt]="room?.name">
+    </div>
+  </div>
+
+  <!-- Кнопки -->
+  <button class="slider-btn prev" (click)="prevSlide()" *ngIf="room.photos.length > 1">❮</button>
+  <button class="slider-btn next" (click)="nextSlide()" *ngIf="room.photos.length > 1">❯</button>
+  
+  <!-- Точки (обновленные) -->
+  <div class="dots">
+    <span *ngFor="let photo of room.photos; let i = index" 
+          class="dot" 
+          [class.active]="i === currentIndex">
+    </span>
+  </div>
+</div>
+
+  <div *ngIf="!room?.photos || room.photos.length === 0" class="no-photo">
+    <span>🏠</span>
+    <p>Нет фото</p>
+  </div>
+    
+    <div class="room-title-section">
+      <h1>{{ roomData.name }}</h1>
+      <div class="quick-info">
+        <span class="location">📍 {{ roomData.city }}</span>
+        <span class="price-tag">{{ roomData.price }} ₽/час</span>
+      </div>
+    </div>
+  
+
+  <!-- Характеристики -->
+  <div class="info-section">
+    <h2>📋 Информация о комнате</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">📍 Город</span>
+        <span class="info-value">{{ roomData.city }}</span>
+      </div>
+      
+      <div class="info-item" *ngIf="roomData.address">
+        <span class="info-label">🏠 Адрес</span>
+        <span class="info-value">{{ roomData.address }}</span>
+      </div>
+      
+      <div class="info-item" *ngIf="roomData.area">
+        <span class="info-label">📐 Площадь</span>
+        <span class="info-value">{{ roomData.area }} м²</span>
+      </div>
+      
+      <div class="info-item" *ngIf="roomData.rating">
+        <span class="info-label">⭐ Рейтинг</span>
+        <span class="info-value rating">{{ roomData.rating }}/5</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">💰 Цена</span>
+        <span class="info-value price">{{ roomData.price }} ₽/час</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">📊 Статус</span>
+        <span class="info-value status" [class.status-active]="roomData.status === 'ACTIVE'">
+          {{ roomData.status === 'ACTIVE' ? '✅ Доступно' : '❌ Занято' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Владелец -->
+  <div class="info-section" *ngIf="roomData.ownerName">
+    <h2>👤 Владелец</h2>
+    <div class="owner-card">
+      <div class="owner-avatar">👤</div>
+      <div class="owner-info">
+        <span class="owner-name">{{ roomData.ownerName }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Описание -->
+  <div class="info-section" *ngIf="roomData.description">
+    <h2>📝 Описание</h2>
+    <p class="description">{{ roomData.description }}</p>
+  </div>
+
+  <!-- Удобства -->
+  <div class="info-section" *ngIf="roomData.amenities && roomData.amenities.length > 0">
+    <h2>🛋 Удобства</h2>
+    <div class="amenities-grid">
+      <div *ngFor="let amenity of roomData.amenities" class="amenity-item">
+        <span class="amenity-icon">✓</span>
+        <span>{{ amenity }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Отзывы -->
+  <div class="info-section reviews-section" *ngIf="reviews.length > 0">
+    <h2>💬 Отзывы ({{ reviews.length }})</h2>
+    <div class="reviews-list">
+      <div *ngFor="let review of reviews" class="review-item">
+        <div class="review-top">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👤</div>
+            <div>
+              <a [routerLink]="['/users', review.userId]" class="reviewer-name">
+                {{ review.userName }}
+              </a>
+              <div class="review-rating">
+                <span *ngFor="let star of [1,2,3,4,5]">
+                  <span [class.filled]="star <= review.rating">⭐</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <span class="review-date">{{ review.date | date:'dd.MM.yyyy' }}</span>
+        </div>
+        <p class="review-text">{{ review.comment }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="reviews.length === 0" class="no-reviews">
+    <p>💬 Пока нет отзывов. Будьте первым!</p>
+  </div>
+
+  <!-- Форма добавления отзыва (Только для авторизованных) -->
+  <div class="review-form-section" *ngIf="auth.isAuthenticated()">
+    <h3>✍️ Оставить отзыв</h3>
+    
+    <div class="review-form">
+      <!-- Рейтинг -->
+      <div class="form-group">
+        <label>Ваша оценка:</label>
+        <div class="rating-select">
+          <span 
+            *ngFor="let star of [1,2,3,4,5]" 
+            class="star" 
+            [class.filled]="star <= newReviewRating"
+            (click)="newReviewRating = star">
+            ⭐
+          </span>
+        </div>
+      </div>
+
+      <!-- Комментарий -->
+      <div class="form-group">
+        <label>Комментарий:</label>
+        <textarea 
+          [(ngModel)]="newReviewComment" 
+          placeholder="Расскажите о вашем опыте..." 
+          rows="3">
+        </textarea>
+      </div>
+
+      <!-- Кнопка отправки -->
+      <button 
+        (click)="submitReview()" 
+        class="btn-submit-review"
+        [disabled]="!newReviewComment || newReviewRating === 0">
+        Опубликовать отзыв
+      </button>
+    </div>
+  </div>
+
+<!-- Подсказка для гостей -->
+<div *ngIf="!auth.isAuthenticated()" class="login-hint">
+  <p>🔒 <a routerLink="/login">Войдите в систему</a>, чтобы оставить отзыв</p>
+</div>
+
+  <!-- Кнопка назад -->
+  <a routerLink="/rooms" class="back-btn">← Назад к списку</a>
+
+  <!-- Бронирование -->
+  <div *ngIf="auth.isAuthenticated() && roomData.status === 'ACTIVE'" class="booking-section">
+    <h2>📅 Забронировать</h2>
+    
+    <div *ngIf="message" class="alert success">{{ message }}</div>
+    <div *ngIf="error" class="alert error">{{ error }}</div>
+    
+    <div class="form-group">
+      <label>📅 Начало</label>
+      <input type="datetime-local" [(ngModel)]="startDate">
+    </div>
+    
+    <div class="form-group">
+      <label>📅 Конец</label>
+      <input type="datetime-local" [(ngModel)]="endDate">
+    </div>
+    
+    <button (click)="bookRoom()" class="book-btn">Забронировать</button>
+  </div>
+
+  <div *ngIf="!auth.isAuthenticated()" class="login-hint">
+    <p>🔒 <a routerLink="/login">Войдите</a>, чтобы забронировать</p>
+  </div>
+</div>
+<div *ngIf="error && !room" class="alert error">{{ error }}</div>

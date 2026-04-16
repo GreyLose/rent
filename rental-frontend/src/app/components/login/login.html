@@ -1,0 +1,10 @@
+<h2 style="text-align:center">Вход</h2>
+<form (ngSubmit)="onSubmit()">
+  <input [(ngModel)]="username" name="username" placeholder="Логин" required>
+  <input [(ngModel)]="password" name="password" type="password" placeholder="Пароль" required>
+  <button type="submit">Войти</button>
+  <p *ngIf="error" class="error">{{ error }}</p>
+</form>
+<div class="link">
+  Нет аккаунта? <a routerLink="/register">Зарегистрироваться</a>
+</div>

@@ -1,0 +1,32 @@
+<h2>Мои бронирования</h2>
+
+<div *ngIf="loading">Загрузка...</div>
+
+<!-- Показываем только если есть активные брони -->
+<div *ngIf="!loading && activeBookings.length > 0">
+  <div *ngFor="let b of activeBookings" class="booking-card">
+    <p>
+      Комната: 
+      <a *ngIf="rooms.get(b.roomId)" [routerLink]="['/rooms', b.roomId]">
+        {{ rooms.get(b.roomId)?.name }}
+      </a>
+      <span *ngIf="!rooms.get(b.roomId)">Загрузка...</span>
+    </p>
+    <p>📅 {{ b.startDate | date:'dd.MM.yyyy HH:mm' }} — {{ b.endDate | date:'dd.MM.yyyy HH:mm' }}</p>
+    <p>💰 {{ b.totalPrice }} ₽ | Статус: <b>{{ b.status }}</b></p>
+    
+    <!-- Кнопка отмены только для PENDING/CONFIRMED -->
+    <button 
+      *ngIf="b.status === 'PENDING' || b.status === 'CONFIRMED'" 
+      (click)="cancelBookings(b.id)" 
+      class="cancel-btn"
+      style="margin-top: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Отменить
+    </button>
+  </div>
+</div>
+
+<!-- Сообщение, если броней нет или все отменены -->
+<p *ngIf="!loading && activeBookings.length === 0">
+  {{ bookings.length === 0 ? 'У вас пока нет бронирований' : 'Нет активных бронирований' }}
+</p>

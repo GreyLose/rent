@@ -1,0 +1,19 @@
+<nav>
+  <a routerLink="/rooms">🏠 Комнаты</a>
+  
+  <a *ngIf="auth.isAuthenticated()" routerLink="/bookings/my">📋 Мои брони</a>
+  <a *ngIf="auth.isAuthenticated()" routerLink="/rooms/create" class="btn-add">➕ Добавить</a>
+  <div class="auth-buttons">
+    <ng-container *ngIf="auth.isAuthenticated(); else loginBtn">
+      <!-- 👤 Профиль с именем пользователя -->
+      <a routerLink="/profile" class="profile-link">
+        👤 {{ userName }}
+      </a>
+      
+      <button (click)="logout()" class="btn">Выйти</button>
+    </ng-container>
+    <ng-template #loginBtn>
+      <a routerLink="/login" class="btn">Войти</a>
+    </ng-template>
+  </div>
+</nav>

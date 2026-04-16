@@ -1,0 +1,11 @@
+<h2 style="text-align:center">Регистрация</h2>
+<form (ngSubmit)="onSubmit()">
+  <input [(ngModel)]="username" name="username" placeholder="Логин" required>
+  <input [(ngModel)]="email" name="email" type="email" placeholder="Email" required>
+  <input [(ngModel)]="password" name="password" type="password" placeholder="Пароль" required>
+  <button type="submit">Создать аккаунт</button>
+  <p *ngIf="message" class="msg">{{ message }}</p>
+</form>
+<div class="link">
+  Уже есть аккаунт? <a routerLink="/login">Войти</a>
+</div>

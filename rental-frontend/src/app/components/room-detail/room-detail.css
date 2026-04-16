@@ -1,0 +1,584 @@
+/* Контейнер */
+.room-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Загрузка */
+.loading {
+  text-align: center;
+  padding: 60px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Шапка с фото */
+.room-header {
+  margin-bottom: 30px;
+}
+
+.room-image-wrapper {
+  margin-bottom: 20px;
+}
+
+.room-image-wrapper img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.no-image {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  font-size: 64px;
+}
+
+.no-image p {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.room-title-section h1 {
+  font-size: 32px;
+  margin: 0 0 15px 0;
+  color: #1a202c;
+}
+
+.quick-info {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.location {
+  font-size: 16px;
+  color: #4a5568;
+}
+
+.price-tag {
+  font-size: 24px;
+  font-weight: bold;
+  color: #16a34a;
+}
+
+/* Секции */
+.info-section {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.info-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #1a202c;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+/* Сетка информации */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: #f7fafc;
+  border-radius: 8px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.info-value {
+  font-size: 16px;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.info-value.rating {
+  color: #d97706;
+}
+
+.info-value.price {
+  color: #16a34a;
+  font-size: 20px;
+}
+
+.info-value.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Владелец */
+.owner-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f7fafc;
+  border-radius: 8px;
+}
+
+.owner-avatar {
+  font-size: 40px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+}
+
+.owner-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Описание */
+.description {
+  line-height: 1.8;
+  color: #4a5568;
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+/* Удобства */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  color: #166534;
+}
+
+.amenity-icon {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* Отзывы */
+.reviews-section {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-item {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #fcd34d;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviewer-avatar {
+  font-size: 32px;
+  width: 48px;
+  height: 48px;
+  background: #fef3c7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviewer-name {
+  font-size: 16px;
+  color: #1a202c;
+}
+
+.review-rating {
+  margin-top: 4px;
+}
+
+.review-rating span {
+  opacity: 0.3;
+}
+
+.review-rating span.filled {
+  opacity: 1;
+}
+
+.review-date {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.review-text {
+  color: #4a5568;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.no-reviews {
+  text-align: center;
+  padding: 40px;
+  color: #718096;
+  font-size: 16px;
+}
+
+/* Кнопка назад */
+.back-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #e2e8f0;
+  color: #2d3748;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: #cbd5e1;
+}
+
+/* Бронирование */
+.booking-section {
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 24px;
+}
+
+.booking-section h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  color: #166534;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #166534;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.book-btn {
+  width: 100%;
+  padding: 16px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.book-btn:hover {
+  background: #15803d;
+}
+
+/* Подсказка для входа */
+.login-hint {
+  text-align: center;
+  padding: 24px;
+  background: #fef3c7;
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+.login-hint a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.alert.success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.alert.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* Слайдер */
+.photo-slider {
+  position: relative;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3f4f6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  
+  /* Скрываем скроллбар */
+  scrollbar-width: none; 
+}
+
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%; /* Каждое фото занимает 100% ширины контейнера */
+  scroll-snap-align: start;
+}
+
+.slide img {
+  width: 100%;
+  height: 400px; /* 🔴 ОГРАНИЧЕНИЕ ВЫСОТЫ */
+  object-fit: cover; /* Фото обрезается, не растягивается */
+  display: block;
+}
+
+/* Кнопки */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.slider-btn:hover {
+  background: white;
+}
+
+.slider-btn.prev { left: 15px; }
+.slider-btn.next { right: 15px; }
+
+/* Точки */
+.dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+/* Секция формы */
+.review-form-section {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.review-form-section h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0369a1;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Выбор рейтинга */
+.rating-select {
+  display: flex;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.star {
+  font-size: 28px;
+  opacity: 0.3;
+  transition: all 0.2s;
+}
+
+.star.filled {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.star:hover {
+  opacity: 0.8;
+}
+
+/* Текстареа */
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Кнопка */
+.btn-submit-review {
+  padding: 12px 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-submit-review:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-submit-review:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Подсказка */
+.login-hint {
+  text-align: center;
+  padding: 16px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  color: #64748b;
+}
+
+.login-hint a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Ссылка на пользователя */
+.reviewer-name {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.reviewer-name:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Дата */
+.review-date {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+}

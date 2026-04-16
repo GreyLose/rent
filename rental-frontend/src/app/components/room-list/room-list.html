@@ -1,0 +1,14 @@
+<h2>Список комнат</h2>
+
+<div *ngIf="isLoading">Загрузка...</div>
+
+<div *ngIf="!isLoading && rooms.length > 0">
+  <div *ngFor="let room of rooms" class="room-card">
+    <h3>{{ room.name }}</h3>
+    <p>📍 {{ room.city }}</p>
+    <p>💰 {{ room.price }} ₽/час</p>
+    <a [routerLink]="['/rooms', room.id]">Подробнее</a>
+  </div>
+</div>
+
+<p *ngIf="!isLoading && rooms.length === 0">Комнаты не найдены</p>
